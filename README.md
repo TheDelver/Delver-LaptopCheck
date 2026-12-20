@@ -2,54 +2,48 @@
 
 **Inspect a used laptop before you buy it.** Laptop Check brings hardware information, stress tests, hands-on checks, and PDF reports into one Windows or Linux desktop app.
 
-## Download version 1.1.0
+## Download version 1.1.1
 
-Open **Releases** on this repository and download one asset from the `v1.1.0` release. The asset names below match the files there. The Windows setup uses internal version 1.4.3 for upgrades and Windows support logs.
+Open **Releases** on this repository and download one asset from the `v1.1.1` release. The asset names below match the files there. The Windows setup uses internal version 1.4.5 for upgrades and Windows support logs.
 
 | System | File | When to choose it |
 | --- | --- | --- |
-| Windows x64 | `LaptopCheck-1.1.0-Windows-x64.exe` | Recommended. Small setup EXE. It downloads missing Microsoft runtimes when needed. |
-| Windows x64 | `LaptopCheck-1.1.0-Windows-x64-Online.zip` | Same small setup in a ZIP with startup instructions. |
-| Windows x64 | `LaptopCheck-1.1.0-Windows-x64-Offline.zip` | Includes setup, WebView2, and .NET Framework 4.8. Useful when the laptop has no internet access. |
-| Debian or Ubuntu | `laptop-check_1.1.0_amd64.deb` | Installs the app and adds a desktop menu entry. |
-| Arch Linux | `laptop-check-1.1.0-1-x86_64.pkg.tar.zst` | Pacman package with a desktop menu entry. The final `-1` is the package revision. |
+| Windows x64 | `LaptopCheck-1.1.1-Windows-x64.exe` | Recommended. Small setup EXE. It downloads missing Microsoft runtimes when needed. |
+| Debian or Ubuntu | `laptop-check_1.1.1_amd64.deb` | Installs the app and adds a desktop menu entry. |
 
 The Windows downloads target Intel and AMD PCs on 64-bit Windows 10 version 1809 or later and Windows 11. Linux requires a graphical desktop with GTK 3 and WebKitGTK 4.1. GPU stress tests also need a compatible graphics driver. Linux package managers can fetch missing system dependencies from their configured repositories.
+
+## What’s new in 1.1.1
+
+- Smooth sidebar selection with no duplicate highlights during rapid navigation.
+- Animated page entrances and numeric values.
+- More realistic buying guide targets and dedicated GPU detection.
+- Improved Persian layout, GPU model and dedicated memory in the hardware overview, and a simplified results chart.
+- PDF comparison includes individual checks from newly exported reports. Older reports retain the available summary metrics.
 
 ## Install and launch
 
 ### Windows
 
 1. Close any running copy of Laptop Check.
-2. Run the setup EXE. For either ZIP, extract **all** the files first, then run the EXE from the extracted folder.
-3. Approve the Windows administrator prompt. If you have the offline ZIP, keep `NetFx48.exe` and `WebView2-x64.exe` next to setup so it can find them.
+2. Run the setup EXE.
+3. Approve the Windows administrator prompt.
 4. Choose **Launch** when setup completes. Later, open **Laptop Check** from Start.
 
-Setup installs compatible Microsoft runtimes only when needed. With the small download, those packages are retrieved from Microsoft. With the offline ZIP, setup reads the bundled copies. WebView2 displays the interface inside the desktop app. [Microsoft WebView2 deployment documentation](https://learn.microsoft.com/microsoft-edge/webview2/concepts/distribution)
+Setup installs compatible Microsoft runtimes only when needed. With the small download, those packages are retrieved from Microsoft. WebView2 displays the interface inside the desktop app. [Microsoft WebView2 deployment documentation](https://learn.microsoft.com/microsoft-edge/webview2/concepts/distribution)
 
-If a preview build numbered 6.x is registered on your machine, close it before installing. If Windows lists both setup entries afterward, uninstall the older preview from **Settings → Apps**, then reopen the 1.1.0 setup if Windows requests a repair.
+If a preview build numbered 6.x is registered on your machine, close it before installing. If Windows lists both setup entries afterward, uninstall the older preview from **Settings → Apps**, then reopen the 1.1.1 setup if Windows requests a repair.
 
 ### Debian or Ubuntu
 
 From the folder containing the package, run:
 
 ```bash
-sudo apt install ./laptop-check_1.1.0_amd64.deb
+sudo apt install ./laptop-check_1.1.1_amd64.deb
 ```
 
 Open **Laptop Check** from the app menu or run `laptop-check` from your desktop session. A Debian or Ubuntu release needs to provide `gir1.2-webkit2-4.1` and the other package dependencies.
 
-### Arch Linux
-
-From the folder containing the package, run:
-
-```bash
-sudo pacman -U ./laptop-check-1.1.0-1-x86_64.pkg.tar.zst
-```
-
-Open **Laptop Check** from the app menu or run `laptop-check`. The package uses the [Arch WebKitGTK 4.1 package](https://archlinux.org/packages/extra/x86_64/webkit2gtk-4.1/).
-
-The Linux packages target Intel and AMD x86-64 desktops and use system CPython 3.11 or later. They install native backend modules and a minified interface. The original source files are kept outside the release downloads. Optional tools such as `dmidecode`, `smartmontools`, and `pciutils` can improve hardware readings when the system allows access. Use your regular desktop account to launch the app.
 
 ## Run an inspection
 
@@ -82,7 +76,7 @@ On Linux, separate worker processes check CPU calculations, and the GPU test ver
 
 | Symptom | What to check |
 | --- | --- |
-| Setup says a desktop runtime is required | Run the 1.1.0 setup EXE again. Try the offline ZIP if downloads are blocked or unreliable. Keep both prerequisite files with setup. If Windows asks for a restart, restart before launching. |
+| Setup says a desktop runtime is required | Run the 1.1.1 setup EXE again. Make sure you have internet access for the runtime downloads. If Windows asks for a restart, restart before launching. |
 | Windows displays an unknown publisher prompt | This build is unsigned. Confirm you downloaded the expected file from this release and compare its SHA-256 checksum. |
 | Linux says GTK, WebKitGTK, or `gi` is missing | Install the package using your distro’s package manager so it resolves dependencies. Start the app from a graphical desktop. |
 | A combined run stops for missing CPU temperature | Make sure a supported sensor is available. Windows may require administrator access and a compatible PawnIO installation. Driver availability depends on the laptop. |
@@ -102,18 +96,17 @@ Tests and PDF export can run offline after dependencies are installed. The small
 
 - **Windows** — Find **Laptop Check** under **Settings → Apps** and choose **Uninstall**. Shared Microsoft runtimes can remain installed for other apps.
 - **Debian or Ubuntu** — Run `sudo apt remove laptop-check`.
-- **Arch Linux** — Run `sudo pacman -R laptop-check`.
 
 ## Releases and checksums
 
 `SHA256SUMS.txt` lists the SHA-256 checksum for every download. From the download directory, compare the matching line with:
 
 ```powershell
-Get-FileHash .\LaptopCheck-1.1.0-Windows-x64.exe -Algorithm SHA256
+Get-FileHash .\LaptopCheck-1.1.1-Windows-x64.exe -Algorithm SHA256
 ```
 
 ```bash
-sha256sum laptop-check_1.1.0_amd64.deb
+sha256sum laptop-check_1.1.1_amd64.deb
 ```
 
 When reporting an issue, include the app version, operating system, laptop or GPU model, the steps you took, and the error message. Avoid posting serial numbers or unredacted inspection reports.
